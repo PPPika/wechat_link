@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>App Download</title>
+    <script>
+        // 접속한 기기를 확인하여 해당 스토어로 연결합니다.
+        window.onload = function() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            if (/android/i.test(userAgent)) {
+                // 안드로이드 스토어 주소
+                window.location.href = "https://play.google.com/store/apps/details?id=com.tencent.mm&hl=ko";
+            } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                // 아이폰 앱스토어 주소
+                window.location.href = "https://apps.apple.com/kr/app/wechat/id414478124";
+            } else {
+                // PC 접속 시 연결할 주소 (예: 서비스 소개 웹사이트)
+                window.location.href = "https://play.google.com/store/apps/details?id=com.tencent.mm&hl=ko";
+            }
+        };
+    </script>
+</head>
+<body style="background: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif;">
+    <p>스토어로 이동 중입니다...</p>
+</body>
+</html>
